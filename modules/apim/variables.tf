@@ -38,7 +38,7 @@ variable "settings" {
     subscription_required = optional(bool, true)
     service_url           = optional(string)
     policy_xml            = optional(string)
-    product_ids           = optional(set(string), [])
+    required_product_ids  = optional(set(string), [])
     content_format        = optional(string, "openapi+json")
   })
   validation {

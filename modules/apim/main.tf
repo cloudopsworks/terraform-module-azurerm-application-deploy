@@ -9,6 +9,14 @@ locals {
   openapi = var.artifact.destroy ? null : try(file(var.artifact.openapi_path), null)
 }
 
+data "azurerm_api_management_product" "required" {
+  for_each = var.artifact.destroy ? toset([]) : var.settings.required_product_ids
+
+  product_id          = each.value
+  api_management_name = var.settings.api_management_name
+  resource_group_name = var.settings.resource_group
+}
+
 resource "azurerm_api_management_api" "this" {
   name                  = var.release_name
   resource_group_name   = var.settings.resource_group
@@ -19,6 +27,8 @@ resource "azurerm_api_management_api" "this" {
   protocols             = ["https"]
   service_url           = var.settings.service_url
   subscription_required = var.settings.subscription_required
+
+  depends_on = [data.azurerm_api_management_product.required]
 
   dynamic "import" {
     for_each = local.openapi == null ? [] : [local.openapi]
@@ -49,11 +59,12 @@ resource "azurerm_api_management_api_policy" "this" {
   xml_content         = var.settings.policy_xml
 }
 
-resource "azurerm_api_management_product_api" "this" {
-  for_each = var.settings.product_ids
+# Detach assignments from earlier review builds without deleting them in APIM.
+# The platform Terragrunt project owns any product membership it adopts.
+removed {
+  from = azurerm_api_management_product_api.this
 
-  api_name            = azurerm_api_management_api.this.name
-  api_management_name = azurerm_api_management_api.this.api_management_name
-  resource_group_name = azurerm_api_management_api.this.resource_group_name
-  product_id          = each.value
+  lifecycle {
+    destroy = false
+  }
 }

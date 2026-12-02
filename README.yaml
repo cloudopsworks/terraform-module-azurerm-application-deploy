@@ -28,7 +28,9 @@ usage: |-
   | Azure Functions | [`modules/function`](modules/function) | Ready-to-run ZIP with `host.json` at its root | Dedicated or Elastic Premium Linux plan, private Blob package container, and identity-enabled Functions host storage |
   | Azure Container Apps | [`modules/containerapp`](modules/containerapp) | Digest-pinned OCI image | Container Apps environment; optional ACR and user-assigned identity |
   | Azure Static Website | [`modules/static`](modules/static) | Built static directory | Dedicated StorageV2 account with static website support |
-  | Azure API Management | [`modules/apim`](modules/apim) | OpenAPI/Swagger specification | APIM instance and any referenced product IDs |
+  | Optional API publication (`apis.enabled: true`) | [`modules/apim`](modules/apim) | OpenAPI/Swagger specification and optional API-level policy | Existing APIM instance |
+
+  API publication uses `.cloudopsworks/vars/apigw/apis-<environment>.yaml`, not a primary application target. A separate platform Terragrunt project owns the APIM service, global policies, and shared products and product assignments. Optional `required_product_ids` are checked read-only, without assigning the API to products. See the [handoff instructions](docs/deployment.md#api-management) if a previous review build tracked product assignments in the API state.
 
   AKS uses the additive `modules/blueprint` submodule in [terraform-azure-aks-helm](https://github.com/cloudopsworks/terraform-azure-aks-helm). Azure device testing is not an infrastructure deployment module.
 

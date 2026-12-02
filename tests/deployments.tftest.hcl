@@ -254,11 +254,11 @@ run "apim_import" {
   variables {
     release_name = "example-release"
     settings = {
-      resource_group      = "deploy-rg"
-      api_management_name = "example-apim"
-      path                = "example"
-      policy_xml          = "<policies><inbound><base /></inbound><backend><base /></backend><outbound><base /></outbound><on-error><base /></on-error></policies>"
-      product_ids         = ["internal"]
+      resource_group       = "deploy-rg"
+      api_management_name  = "example-apim"
+      path                 = "example"
+      policy_xml           = "<policies><inbound><base /></inbound><backend><base /></backend><outbound><base /></outbound><on-error><base /></on-error></policies>"
+      required_product_ids = ["internal", "partners"]
     }
     artifact = { openapi_path = abspath("tests/fixtures/openapi.json") }
   }
@@ -269,8 +269,51 @@ run "apim_import" {
   }
 
   assert {
-    condition     = length(azurerm_api_management_api_policy.this) == 1 && contains(keys(azurerm_api_management_product_api.this), "internal")
-    error_message = "APIM must manage the configured policy and product assignment."
+    condition = (
+      azurerm_api_management_api.this.api_management_name == "example-apim" &&
+      azurerm_api_management_api.this.resource_group_name == "deploy-rg" &&
+      azurerm_api_management_api_policy.this[0].api_name == azurerm_api_management_api.this.name &&
+      azurerm_api_management_api_policy.this[0].xml_content == var.settings.policy_xml
+    )
+    error_message = "The module must bind the policy to this API on the specified existing APIM service."
+  }
+
+  assert {
+    condition = (
+      toset(keys(data.azurerm_api_management_product.required)) == toset(["internal", "partners"]) &&
+      alltrue([for id, product in data.azurerm_api_management_product.required :
+        product.product_id == id &&
+        product.api_management_name == "example-apim" &&
+        product.resource_group_name == "deploy-rg"
+      ])
+    )
+    error_message = "Prerequisite product IDs must be checked read-only on the same APIM service as the API."
+  }
+}
+
+run "apim_without_policy" {
+  command = plan
+
+  module {
+    source = "./modules/apim"
+  }
+
+  variables {
+    release_name = "example-release"
+    settings = {
+      resource_group      = "deploy-rg"
+      api_management_name = "example-apim"
+      path                = "example"
+    }
+    artifact = { openapi_path = abspath("tests/fixtures/openapi.json") }
+  }
+
+  assert {
+    condition = (
+      length(azurerm_api_management_api_policy.this) == 0 &&
+      length(data.azurerm_api_management_product.required) == 0
+    )
+    error_message = "With no API policy or required product IDs configured, a plain API publication must not add either."
   }
 }
 
@@ -288,7 +331,6 @@ run "apim_missing_spec" {
       api_management_name = "example-apim"
       path                = "example"
       policy_xml          = "<policies><inbound><base /></inbound><backend><base /></backend><outbound><base /></outbound><on-error><base /></on-error></policies>"
-      product_ids         = ["internal"]
     }
   }
 

@@ -11,7 +11,7 @@
   # subscription_required: true # (Optional)
   # service_url: "https://example.com" # (Optional)
   # policy_xml: null # (Optional)
-  # product_ids: [] # (Optional)
+  # required_product_ids: [] # (Optional) Read-only checks for existing product IDs; no memberships are assigned.
   # content_format: "openapi+json" # (Optional)
 #
 # artifact:
