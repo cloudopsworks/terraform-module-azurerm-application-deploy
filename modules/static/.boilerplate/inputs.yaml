@@ -1,0 +1,14 @@
+## Stable Terraform release identifier.
+#
+# release_name: "example-release" # (Required)
+#
+# settings: # (Required)
+  # storage_account_name: "examplesite"
+  # storage_account_id: "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/deploy-rg/providers/Microsoft.Storage/storageAccounts/examplesite"
+  # index_document: "index.html" # (Optional)
+  # error_404_document: null # (Optional)
+  # cache_control: "max-age=300" # (Optional)
+#
+# artifact:
+  # static_dir: "/build/site"
+  # destroy: false # (Optional) Set only for artifact-free planning in destroy mode.

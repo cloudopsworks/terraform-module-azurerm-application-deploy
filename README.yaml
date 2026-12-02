@@ -1,42 +1,43 @@
-name: Terraform Transit Gateway Module
-#logo: logo/logo.jpg
+name: Azure Application Deployment Modules
 badges:
   - name: Latest Release
-    image: https://img.shields.io/github/release/<owner/repo>.svg?style=for-the-badge
-    url: https://github.com/<owner/repo>/releases/latest
+    image: https://img.shields.io/github/release/cloudopsworks/terraform-module-azurerm-application-deploy.svg?style=for-the-badge
+    url: https://github.com/cloudopsworks/terraform-module-azurerm-application-deploy/releases/latest
   - name: Last Updated
-    image: https://img.shields.io/github/last-commit/<owner/repo>.svg?style=for-the-badge
-    url: https://github.com/<owner/repo>/commits
-
-license: "APACHE2"
-
+    image: https://img.shields.io/github/last-commit/cloudopsworks/terraform-module-azurerm-application-deploy.svg?style=for-the-badge
+    url: https://github.com/cloudopsworks/terraform-module-azurerm-application-deploy/commits
+license: APACHE2
 copyrights:
-  - name: "Cloud Ops Works LLC"
-    url: "https://cloudopsworks.co"
+  - name: Cloud Ops Works LLC
+    url: https://cloudopsworks.co
     year: "2026"
-
-github_repo: <owner/repo>
+github_repo: cloudopsworks/terraform-module-azurerm-application-deploy
 
 description: |-
-  <description>
+  Independent Terraform/OpenTofu application deployment modules for CloudOps Works Blueprints on Azure.
 
-# Introduction to the project
 introduction: |-
-#  This is an introduction.
+  Each deployment target owns its own Terraform state. Azure landing zone resources, build jobs, registry pushes, and deployment authentication are managed outside these modules. The repository root is a test harness, not a deployment target.
 
-# How to use this project
 usage: |-
+  Configure the corresponding `inputs-<TARGET>.yaml` in the application template. Blueprint selects the target submodule, supplies its AzureRM provider and Terragrunt backend, and runs plan/apply or destroy. It passes a stable `release_name`, target-specific `settings`, and the prepared `artifact`.
 
-# Example usage
+  | Blueprint target | Submodule | Prepared artifact | Existing Azure prerequisites |
+  | --- | --- | --- | --- |
+  | Azure Web App | [`modules/webapp`](modules/webapp) | Digest-pinned OCI image or ready-to-run ZIP | Linux App Service plan and user-assigned identity; optional ACR or private Blob package container |
+  | Azure Functions | [`modules/function`](modules/function) | Ready-to-run ZIP with `host.json` at its root | Dedicated or Elastic Premium Linux plan, private Blob package container, and identity-enabled Functions host storage |
+  | Azure Container Apps | [`modules/containerapp`](modules/containerapp) | Digest-pinned OCI image | Container Apps environment; optional ACR and user-assigned identity |
+  | Azure Static Website | [`modules/static`](modules/static) | Built static directory | Dedicated StorageV2 account with static website support |
+  | Azure API Management | [`modules/apim`](modules/apim) | OpenAPI/Swagger specification | APIM instance and any referenced product IDs |
+
+  AKS uses the additive `modules/blueprint` submodule in [terraform-azure-aks-helm](https://github.com/cloudopsworks/terraform-azure-aks-helm). Azure device testing is not an infrastructure deployment module.
+
 examples: |-
+  See [Azure target contracts](docs/deployment.md) for prerequisites, Terragrunt scaffolding, artifact inputs, and lifecycle details.
 
-# How to get started quickly
 quickstart: |-
-
-include:
-  - "docs/targets.md"
-  - "docs/terraform.md"
+  For offline verification, use `tofu init -backend=false` and `tofu test` at the repository root. The tests use the real AzureRM schema with a mocked provider and never deploy cloud resources. Terraform can run the same fixture with `terraform init -backend=false` and `terraform test`.
 
 contributors:
-  - name: "Cristian Beraha"
-    github: "berahac"
+  - name: Cristian Beraha
+    github: berahac

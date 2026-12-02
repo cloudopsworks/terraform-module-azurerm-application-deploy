@@ -1,0 +1,25 @@
+## Stable Terraform release identifier.
+#
+# release_name: "example-release" # (Required)
+#
+# settings: # (Required)
+  # resource_group: "deploy-rg"
+  # location: "eastus"
+  # service_plan_id: "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/deploy-rg/providers/Microsoft.Web/serverFarms/plan"
+  # identity_id: "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/deploy-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/app"
+  # registry_identity_client_id: null # (Optional) App identity client ID used to pull from private ACR.
+  # package_storage_account_name: "releaseartifacts" # Required for ZIP.
+  # package_storage_container_name: "releases" # Required for ZIP.
+  # runtime: # Required for ZIP: select exactly one stack.
+    # node_version: "22-lts"
+    # python_version: null
+    # dotnet_version: null
+    # php_version: null
+  # startup_command: null # (Optional)
+  # app_settings: {} # (Optional) Do not store secrets here.
+  # tags: {} # (Optional)
+#
+# artifact:
+  # image: null # Alternatively provide a digest-pinned OCI image and omit package settings.
+  # package_path: "/build/app.zip"
+  # destroy: false # (Optional) Set only for artifact-free planning in destroy mode.

@@ -1,0 +1,27 @@
+## Stable Terraform release identifier.
+#
+# release_name: "example-release" # (Required)
+#
+# settings: # (Required)
+  # resource_group: "deploy-rg"
+  # location: "eastus"
+  # service_plan_id: "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/deploy-rg/providers/Microsoft.Web/serverFarms/plan"
+  # identity_id: "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/deploy-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/app"
+  # storage_account_name: "functionhost"
+  # storage_identity_client_id: "00000000-0000-0000-0000-000000000002"
+  # package_storage_account_name: "releaseartifacts"
+  # package_storage_container_name: "releases"
+  # runtime: # Select exactly one stack.
+    # node_version: "22"
+    # python_version: null
+    # dotnet_version: null
+    # dotnet_isolated: null # (Optional) Only when dotnet_version is selected.
+    # java_version: null
+    # powershell_core_version: null
+    # use_custom_runtime: false
+  # app_settings: {} # (Optional) Do not store secrets here.
+  # tags: {} # (Optional)
+#
+# artifact:
+  # package_path: "/build/function.zip"
+  # destroy: false # (Optional) Set only for artifact-free planning in destroy mode.
