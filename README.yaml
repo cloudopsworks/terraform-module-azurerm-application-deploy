@@ -20,7 +20,9 @@ introduction: |-
   Each deployment target owns its own Terraform state. Azure landing zone resources, build jobs, registry pushes, and deployment authentication are managed outside these modules. The repository root is a test harness, not a deployment target.
 
 usage: |-
-  Configure the corresponding `inputs-<TARGET>.yaml` in the application template. Blueprint selects the target submodule, supplies its AzureRM provider and Terragrunt backend, and runs plan/apply or destroy. It passes a stable `release_name`, target-specific `settings`, and the prepared `artifact`.
+  **Compatibility repository:** Existing pinned submodule paths below remain available. The Blueprint review branch uses independently versioned workload repositories: [terraform-module-azurerm-webapp-deploy](https://github.com/cloudopsworks/terraform-module-azurerm-webapp-deploy), [terraform-module-azurerm-function-app-deploy](https://github.com/cloudopsworks/terraform-module-azurerm-function-app-deploy), [terraform-module-azurerm-container-app-deploy](https://github.com/cloudopsworks/terraform-module-azurerm-container-app-deploy), [terraform-module-azurerm-storage-static-site-deploy](https://github.com/cloudopsworks/terraform-module-azurerm-storage-static-site-deploy), [terraform-module-azurerm-api-management-apis-deploy](https://github.com/cloudopsworks/terraform-module-azurerm-api-management-apis-deploy). For a Blueprint-managed deployment, update the source pin in the existing Terragrunt unit; do not create a second state or transfer ownership to a new unit.
+
+  Configure the corresponding `inputs-<TARGET>.yaml` in the application template. Earlier Blueprint pins select the target submodule, supply its AzureRM provider and Terragrunt backend, and run plan/apply or destroy. It passes a stable `release_name`, target-specific `settings`, and the prepared `artifact`.
 
   | Blueprint target | Submodule | Prepared artifact | Existing Azure prerequisites |
   | --- | --- | --- | --- |
