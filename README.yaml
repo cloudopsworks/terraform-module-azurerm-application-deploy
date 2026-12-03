@@ -34,7 +34,7 @@ usage: |-
 
   API publication uses `.cloudopsworks/vars/apigw/apis-<environment>.yaml`, not a primary application target. A separate platform Terragrunt project owns the APIM service, global policies, and shared products and product assignments. Optional `required_product_ids` are checked read-only, without assigning the API to products. See the [handoff instructions](docs/deployment.md#api-management) if a previous review build tracked product assignments in the API state.
 
-  AKS uses the additive `modules/blueprint` submodule in [terraform-azure-aks-helm](https://github.com/cloudopsworks/terraform-azure-aks-helm). Azure device testing is not an infrastructure deployment module.
+  AKS now uses the standalone [terraform-module-azurerm-aks-helm-deploy](https://github.com/cloudopsworks/terraform-module-azurerm-aks-helm-deploy/tree/7199c0b9bc2e1c602821c126e250f3b2cbd98642) root. Previously pinned Blueprint submodules and the old repository’s distinct root remain available. Azure device testing is not an infrastructure deployment module.
 
 examples: |-
   See [Azure target contracts](docs/deployment.md) for prerequisites, Terragrunt scaffolding, artifact inputs, and lifecycle details.
